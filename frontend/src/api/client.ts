@@ -2019,7 +2019,7 @@ export const api = {
     request<{ message: string; auth_enabled: boolean }>('/auth/disable', {
       method: 'POST',
     }),
-  
+
   // Advanced Authentication
   testSMTP: (data: TestSMTPRequest) =>
     request<TestSMTPResponse>('/auth/smtp/test', {
@@ -3586,6 +3586,14 @@ export const api = {
   getLibraryFoldersByArchive: (archiveId: number) =>
     request<LibraryFolder[]>(`/library/folders/by-archive/${archiveId}`),
 
+  getAttachmentsFiles: (folderId?: number | null, includeRoot = true) => {
+    const params = new URLSearchParams();
+    if (folderId !== undefined && folderId !== null) {
+      params.set('folder_id', String(folderId));
+    }
+    params.set('include_root', String(includeRoot));
+    return request<LibraryFileListItem[]>(`/attachments/files?${params}`);
+  },
   getLibraryFiles: (folderId?: number | null, includeRoot = true) => {
     const params = new URLSearchParams();
     if (folderId !== undefined && folderId !== null) {
@@ -3694,6 +3702,7 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ file_ids: fileIds, folder_ids: folderIds }),
     }),
+  getAttachmentsStats: (id: number) => request<AttachmentsStats>(`/attachments/stats?folder=${id}`),
   getLibraryStats: () => request<LibraryStats>('/library/stats'),
   batchGenerateStlThumbnails: (options: {
     file_ids?: number[];
@@ -4024,6 +4033,17 @@ export interface LibraryFileUploadResponse {
 }
 
 export interface LibraryStats {
+  total_files: number;
+  total_folders: number;
+  total_size_bytes: number;
+  files_by_type: Record<string, number>;
+  total_prints: number;
+  disk_free_bytes: number;
+  disk_total_bytes: number;
+  disk_used_bytes: number;
+}
+
+export interface AttachmentsStats {
   total_files: number;
   total_folders: number;
   total_size_bytes: number;

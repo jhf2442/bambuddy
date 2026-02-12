@@ -769,6 +769,16 @@ function ArchiveCard({
             <FolderOpen className="w-4 h-4 text-yellow-400" />
           </Link>
         )}
+        {  <Link
+            to={`/attachments?folder=${archive.id}`}
+            className="absolute bottom-3 p-1.5 rounded bg-black/60 hover:bg-black/80 transition-colors"
+            onClick={(e) => e.stopPropagation()}
+            title={'Attached files'}
+            style={{ right: archive.source_3mf_path ? (archive.f3d_path ? '5.5rem' : '3rem') : (archive.f3d_path ? '3rem' : '0.5rem') }}
+          >
+            <FolderOpen className="w-4 h-4 text-red-400" />
+          </Link>
+        }
       </div>
 
       <CardContent className="p-4 flex-1 flex flex-col">

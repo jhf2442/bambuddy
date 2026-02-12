@@ -1944,7 +1944,14 @@ export default {
     collectItem12: 'Docker environment details',
   },
 
+
   // File manager
+  attachments: {
+    title: 'Attachments',  // Attachments File manager
+    subtitle: 'Organize and manage files related to a model',
+
+  },
+
   fileManager: {
     title: 'File Manager',
     subtitle: 'Organize and manage your print files',
